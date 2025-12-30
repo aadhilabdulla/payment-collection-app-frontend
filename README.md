@@ -1,50 +1,117 @@
-# Welcome to your Expo app 👋
+# Payment Collection Mobile App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+This repository contains the mobile frontend for the Payment Collection application.  
+It is built using Expo and React Native and consumes the backend REST APIs.
 
-## Get started
+---
 
-1. Install dependencies
+## Tech Stack
 
-   ```bash
-   npm install
-   ```
+- Expo (React Native)
+- TypeScript
+- Expo Router
+- Axios
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+## Features
 
-In the output, you'll find options to open the app in a
+- View loan account details
+- View outstanding EMI due
+- Make EMI payments
+- Backend validation error handling
+- Clean, responsive UI
+- Safe area handling for modern devices
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+---
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Project Structure
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+app/
+├── _layout.tsx
+├── modal.tsx
+├── (tabs)/
+│   ├── _layout.tsx
+│   └── index.tsx
+src/
+└── api/
+    └── client.ts
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-## Learn more
+## Prerequisites
 
-To learn more about developing your project with Expo, look at the following resources:
+- Node.js
+- npm
+- Expo Go app (for physical device testing)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+---
 
-## Join the community
+## Installation
 
-Join our community of developers creating universal apps.
+```
+npm install
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+---
+
+## Running the App
+
+```
+npm start
+```
+
+You can run the app using:
+- Expo Go (Android / iOS)
+- Emulator
+- Web (optional)
+
+---
+
+## Backend API Configuration
+
+Update the API base URL in:
+
+```
+src/api/client.ts
+```
+
+Example:
+```
+baseURL: "http://192.168.1.13:3000/api"
+```
+
+Note:
+- Do not use `localhost` when testing on a physical device
+- Use your machine’s local IP address
+
+---
+
+## App Screens
+
+### Home Screen
+- Displays customer loan details
+- Shows monthly EMI and total outstanding due
+- Allows navigation to payment screen
+
+### Payment Screen
+- Accepts EMI payment
+- Displays backend validation errors
+- Shows payment success confirmation
+
+---
+
+## Business Rules Enforced
+
+- Outstanding due is calculated server-side
+
+---
+
+## Deployment Notes
+
+- Backend API URL is environment-driven
+- HTTPS backend is required for production builds
+
+

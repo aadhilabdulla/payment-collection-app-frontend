@@ -1,29 +1,56 @@
-import { Link } from 'expo-router';
-import { StyleSheet } from 'react-native';
+import { router, useLocalSearchParams } from "expo-router";
+import { useState } from "react";
+import { Alert, Button, Text, TextInput } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { api } from "../src/api/client";
 
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
+export default function PaymentModal() {
+  const { accountNumber, monthlyEmi, totalDue } = useLocalSearchParams();
+  const [amount, setAmount] = useState("");
 
-export default function ModalScreen() {
+  const submitPayment = async () => {
+    try {
+      await api.post("/payments", {
+        accountNumber,
+        amount: Number(amount),
+      });
+      Alert.alert("Success", "Payment successful", [
+        {
+          text: "OK",
+          onPress: () => router.back(),
+        },
+      ]);
+    } catch (err: any) {
+      Alert.alert("Error", err.response?.data?.error || "Failed");
+    }
+  };
+
   return (
-    <ThemedView style={styles.container}>
-      <ThemedText type="title">This is a modal</ThemedText>
-      <Link href="/" dismissTo style={styles.link}>
-        <ThemedText type="link">Go to home screen</ThemedText>
-      </Link>
-    </ThemedView>
+    <SafeAreaView style={{ flex: 1, backgroundColor: "#fff", padding: 20 }}>
+      <Text style={{ color: "#000", fontSize: 16 }}>
+        Account: {accountNumber}
+      </Text>
+      <Text>Monthly EMI: ₹{monthlyEmi}</Text>
+      <Text style={{ color: "#dc2626" }}>Outstanding Due: ₹{totalDue}</Text>
+
+      <TextInput
+        placeholder="Enter EMI amount"
+        placeholderTextColor="#999"
+        keyboardType="numeric"
+        value={amount}
+        onChangeText={setAmount}
+        style={{
+          borderWidth: 1,
+          borderColor: "#ccc",
+          padding: 12,
+          borderRadius: 6,
+          color: "#000",
+          backgroundColor: "#fff",
+          marginBottom: 12,
+        }}
+      />
+
+      <Button title="Pay Now" onPress={submitPayment} />
+    </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 20,
-  },
-  link: {
-    marginTop: 15,
-    paddingVertical: 15,
-  },
-});
